@@ -2349,3 +2349,92 @@ html.lightbox-open body {
   .hero3d-fallback .hero-visual-card { margin-top: 0; }
   .hero3d-fallback .hero-palm-fallback { display: none; }
 }
+
+/* ==========================================================================
+   Hero background video (Dec 2026) — replaces the Three.js palm on index/ar.
+   Scoped to .hero-has-video so pages still using hero3d.js are unaffected.
+   ========================================================================== */
+.hero-section.hero-has-video {
+  background: #0b1528;
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0b1528 url("images/hero-poster.jpg") 72% center / cover no-repeat;
+}
+.hero-video-el {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center;
+  display: block;
+}
+/* Dark gradient on the text side. In RTL the whole layer (video + overlay) is
+   mirrored below, so the palm moves left and the dark side follows the text to the right. */
+.hero-video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6, 12, 26, 0.92) 0%, rgba(6, 12, 26, 0.80) 34%, rgba(6, 12, 26, 0.38) 58%, rgba(6, 12, 26, 0.08) 80%, rgba(6, 12, 26, 0) 100%),
+    linear-gradient(180deg, rgba(6, 12, 26, 0.25) 0%, rgba(6, 12, 26, 0) 22%, rgba(6, 12, 26, 0) 70%, rgba(6, 12, 26, 0.45) 100%);
+}
+[dir="rtl"] .hero-video {
+  transform: scaleX(-1);
+}
+
+/* No palm "stage" above the card; the palm is in the video now */
+.hero-has-video .hero-visual-card { margin-top: 0; }
+.hero-has-video .hero-palm-fallback { display: none; }
+
+/* Light hero copy on the dark side */
+.hero-has-video .hero-headline {
+  color: #FFFFFF;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+.hero-has-video .hero-headline .highlight {
+  color: #E9C75A;
+}
+.hero-has-video .hero-subline {
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+.hero-has-video .hero-guarantee {
+  color: rgba(255, 255, 255, 0.86);
+}
+.hero-has-video .hero-guarantee strong { color: #FFFFFF; }
+.hero-has-video .guarantee-check {
+  background-color: var(--color-gold);
+  color: #0b1528;
+}
+.hero-has-video .btn-secondary {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.75);
+  background-color: rgba(6, 12, 26, 0.25);
+}
+.hero-has-video .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #FFFFFF;
+}
+
+@media (max-width: 860px) {
+  /* Stacked layout: copy spans the full width, so darken evenly, palm still peeks top-right */
+  .hero-video-el { object-position: 80% 0%; }
+  .hero-video { background-position: 80% 0%; }
+  .hero-video::after {
+    background: linear-gradient(180deg, rgba(6, 12, 26, 0.30) 0%, rgba(6, 12, 26, 0.56) 22%, rgba(6, 12, 26, 0.64) 55%, rgba(6, 12, 26, 0.84) 78%, rgba(6, 12, 26, 0.9) 100%);
+  }
+  .hero-has-video .hero-headline { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7), 0 0 2px rgba(0, 0, 0, 0.5); }
+  .hero-has-video .hero-subline,
+  .hero-has-video .hero-guarantee { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75), 0 0 2px rgba(0, 0, 0, 0.6); }
+}
+
+/* Reduced motion: poster only (the layer's background shows the poster) */
+@media (prefers-reduced-motion: reduce) {
+  .hero-video-el { display: none; }
+}

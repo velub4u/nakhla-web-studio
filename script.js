@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollAnimations();
   initCardTilt();
   initHeroCardTilt();
+  initHeroVideo();
   initSampleLightbox();
   initYear();
 });
@@ -476,4 +477,31 @@ function initSampleLightbox() {
       open(card, card.querySelector('.work-zoom-btn'));
     });
   });
+}
+
+
+/**
+ * Hero background video: poster only for prefers-reduced-motion,
+ * paused while the hero is off-screen, retried if autoplay was blocked.
+ */
+function initHeroVideo() {
+  const video = document.querySelector('.hero-video-el');
+  if (!video) return;
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const stop = () => {
+    video.removeAttribute('autoplay');
+    video.autoplay = false;
+    video.pause();
+  };
+  if (mq.matches) { stop(); video.preload = 'none'; return; }
+  if (mq.addEventListener) mq.addEventListener('change', (e) => { if (e.matches) stop(); });
+  const tryPlay = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      if (mq.matches) return;
+      if (entries[0].isIntersecting) tryPlay(); else video.pause();
+    }, { threshold: 0 }).observe(video.closest('.hero-section') || video);
+  } else {
+    tryPlay();
+  }
 }
