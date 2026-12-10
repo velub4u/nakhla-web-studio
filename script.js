@@ -416,9 +416,12 @@ function initSampleLightbox() {
     lastFocus = trigger || document.activeElement;
     const title = (card.querySelector('.work-card-title') || {}).textContent || '';
     titleEl.textContent = title.trim();
-    img.src = src.getAttribute('src');
+    img.src = src.getAttribute('data-full') || src.getAttribute('src'); // a cropped card thumbnail can open its full screenshot
     img.alt = src.getAttribute('alt') || title;
-    box.classList.remove('is-zoomed');
+    // Tall phone screenshots (data-tall) open fitted on phones; everything else opens as before
+    const tall = src.hasAttribute('data-tall');
+    box.classList.toggle('is-tall', tall);
+    box.classList.toggle('is-zoomed', tall && phoneMQ.matches);
     syncZoomLabel();
     box.hidden = false;
     document.documentElement.classList.add('lightbox-open');
